@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematiksel Araçlar & Analiz</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 20px; background-color: #f4f7f6; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h1 { color: #2c3e50; text-align: center; }
+        input { padding: 10px; margin: 10px 0; width: 100%; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { background-color: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background-color: #2980b9; }
+        #result { margin-top: 20px; font-weight: bold; color: #27ae60; font-size: 18px; text-align: center; }
+        .formula { background: #eee; padding: 10px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+
+    <h1>Matematik Mezunu'nun Hesaplama Araçları</h1>
+
+    <div class="card">
+        <h3>1. Araç: Bileşik Faiz Hesaplayıcı</h3>
+        <p>Kullanılan Formül: \[ A = P \left(1 + \frac{r}{n}\right)^{nt} \]</p>
+        
+        <input type="number" id="p" placeholder="Ana Para (P)">
+        <input type="number" id="r" placeholder="Yıllık Faiz Oranı (%) (r)">
+        <input type="number" id="t" placeholder="Yıl Sayısı (t)">
+        <button onclick="calculateInterest()">Hesapla</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <div class="card">
+        <h3>Matematiksel Notlar</h3>
+        <p>Bu platformda diferansiyel denklemlerden olasılık hesaplarına kadar her şeyi bulacaksınız. Örneğin, normal dağılım fonksiyonu:</p>
+        <div class="formula">
+            \[ f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2} \]
+        </div>
+    </div>
+
+    <script>
+        function calculateInterest() {
+            const p = parseFloat(document.getElementById('p').value);
+            const r = parseFloat(document.getElementById('r').value) / 100;
+            const t = parseFloat(document.getElementById('t').value);
+            const n = 12; // Aylık bileşik faiz
+
+            if(p && r && t) {
+                const a = p * Math.pow((1 + r/n), (n * t));
+                document.getElementById('result').innerText = "Gelecek Değer (A): " + a.toFixed(2) + " TL";
+            } else {
+                document.getElementById('result').innerText = "Lütfen tüm alanları doldurun.";
+            }
+        }
+    </script>
+</body>
+</html>
